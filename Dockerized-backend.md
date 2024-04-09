@@ -40,6 +40,20 @@ Confirm the selection and complete the setup. You don't need to change anything 
 
 ![Final configuration](https://github.com/Java-DZGS/ingreedio-api/assets/12480678/e924b89c-b30a-4a97-9df3-0c5a08bd9cae)
 
-Test the 'Application' configuration by running it. Unlike the previous setup, the app will not start on port `8080`. Instead, IntelliJ provides a new, dynamic port each time: 🙀
+Test the 'Application' configuration by running it. Unlike the previous setup, the app will not start on port `8080`. Instead, IntelliJ provides a new, dynamic port each time: 
 
 ![Application configuration](https://github.com/Java-DZGS/ingreedio-api/assets/12480678/126859a6-bfb1-4632-8fb6-f7acb977ea85)
+
+### 4. Possible error
+You may run into error like this: 
+![Invalid Java version](https://github.com/Java-DZGS/ingreedio-api/assets/12480678/bcf2048b-667b-45b1-ad21-3f60ae9efe89)
+
+This error indicates that your configured Java version is too old. 🙀 To resolve this, ensure that your Gradle configuration uses the appropriate `Project SDK`. Follow these steps:
+
+Navigate to `Settings > Build, Execution, Deployment > Build Tools > Gradle` and check following setting:
+![Gradle java](https://github.com/Java-DZGS/ingreedio-api/assets/12480678/f69323a0-a3fb-4537-af46-74c29f9f6abb)
+
+After that, please change the `SDK` in `Project Structure` to at least 21:
+![Change version](https://github.com/Java-DZGS/ingreedio-api/assets/12480678/9de1b0b3-791d-43bd-9d9d-9a0f2a783f03)
+These steps should resolve the Java version error, allowing you to proceed with running the Docker application seamlessly. 😻
+
