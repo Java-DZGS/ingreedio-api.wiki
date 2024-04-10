@@ -1,7 +1,14 @@
 How to run the docker app?
 
 # FAQ
-No questions yet :)
+### 1. How to update backend Docker image to the newest version?
+Go to terminal or command prompt and run:
+```sh
+docker pull ghcr.io/java-dzgs/ingreedio-api:develop
+```
+ 
+### 2. How to reset MongoDB/PostgresSQL database to it's default state? 
+
 
 # Frontend devs
 ### 1. Generate a Personal Access Token
