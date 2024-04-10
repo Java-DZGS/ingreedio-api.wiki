@@ -1,5 +1,8 @@
 How to run the docker app?
 
+# FAQ
+No questions yet :)
+
 # Frontend devs
 ### 1. Generate a Personal Access Token
 Generate a Personal Access Token with the `read:packages` scope from your GitHub account. Go to `Settings` > `Developer settings` > `Personal access tokens` > `Generate new token`. Set expiration time to `never`, so you don't have to recreate the token! _**Make sure to save the token as it will be displayed only once!**_
