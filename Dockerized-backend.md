@@ -1,5 +1,83 @@
 How to run the docker app?
 
+# Frontend devs
+### 1. Generate a Personal Access Token
+Generate a Personal Access Token with the `read:packages` scope from your GitHub account. Go to `Settings` > `Developer settings` > `Personal access tokens` > `Generate new token`. Set expiration time to `never`, so you don't have to recreate the token! _**Make sure to save the token as it will be displayed only once!**_
+
+### 2. Login to Github Packages
+Open your terminal or command prompt and run the following command:
+```sh
+docker login ghcr.io -u USERNAME -p YOUR_TOKEN
+```
+Replace `USERNAME` with your GitHub username and `YOUR_TOKEN` with the Personal Access Token you generated in Step 1.
+
+### 3. Copy this `docker-compose.yml`
+Copy the following `docker-compose.yml` configuration somewhere into your project directory:
+```yml
+version: '2'
+
+services:
+  app:
+    image: 'ghcr.io/java-dzgs/ingreedio-api:develop'
+    ports:
+      - '8080:8080'
+    container_name: app
+    depends_on:
+      - postgres
+      - mongo
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/ingreedio
+      - SPRING_DATASOURCE_USERNAME=compose-postgres
+      - SPRING_DATASOURCE_PASSWORD=compose-postgres
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+      - SPRING_DATA_MONGODB_HOST=mongo
+      - SPRING_DATA_MONGODB_USERNAME=compose-mongo
+      - SPRING_DATA_MONGODB_PASSWORD=compose-mongo
+
+  postgres:
+    image: 'postgres:13.1-alpine'
+    container_name: postgres
+    ports:
+      - '5431:5432'
+    environment:
+      - POSTGRES_USER=compose-postgres
+      - POSTGRES_PASSWORD=compose-postgres
+      - POSTGRES_DB=ingreedio
+
+  mongo:
+    image: 'mongo'
+    container_name: mongo
+    restart: always
+    ports:
+      - '27016:27017'
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: compose-mongo
+      MONGO_INITDB_ROOT_PASSWORD: compose-mongo
+
+  mongo-express:
+    image: 'mongo-express'
+    container_name: mongo-express
+    restart: always
+    ports:
+      - '8081:8081'
+    depends_on:
+      - mongo
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: compose-mongo
+      ME_CONFIG_MONGODB_ADMINPASSWORD: compose-mongo
+      ME_CONFIG_MONGODB_URL: mongodb://compose-mongo:compose-mongo@mongo:27017/
+      ME_CONFIG_BASICAUTH: false
+```
+
+### 4. Run the image!
+Navigate to the directory containing your `docker-compose.yml` file in your terminal or command prompt.
+Run the following command to start the backend: 😻🐈
+```sh
+docker compose up
+```
+
+Congratulations! Your Docker app should now be running. You can access it at `http://localhost:8080`.
+
 # Backend devs
 For ease of use it is recommended to use IntelliJ IDEA Ultimate, which is [free for students](https://www.jetbrains.com/shop/eform/students).
 
