@@ -7,7 +7,7 @@ Go to terminal or command prompt and run:
 docker pull ghcr.io/java-dzgs/ingreedio-api:develop
 ```
  
-### 2. How to reset MongoDB/PostgresSQL database to it's default state? 
+### 2. How to reset MongoDB/PostgresSQL database to its default state? 
 
 
 # Frontend devs
