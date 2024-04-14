@@ -106,7 +106,7 @@ After initiating, the process will complete after some time:
 
 If you encounter any issues, please contact your DevOps specialist for assistance. 😸 
 
-Once complete, you can test the app by navigating to `localhost:8080`. You should see a `Hello, world!` greeting :3 _**Remember to stop all Docker images!!!**_ after verifying that it works:
+Once complete, you can test the app by navigating to `localhost:8080`. You should see a `Hello, world!` greeting :3 _**Remember to stop all Docker containers!!!**_ after verifying that it works:
 
 ![Stopping docker](https://github.com/Java-DZGS/ingreedio-api/assets/12480678/bc4112a6-38de-43c9-a836-425d0e4a91b4)
 
