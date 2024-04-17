@@ -1,1 +1,1 @@
-todo
+Swagger documentation is available at `http://localhost:8080/swagger-ui/index.html`. JSON format is available at `http://localhost:8080/v3/api-docs`.
