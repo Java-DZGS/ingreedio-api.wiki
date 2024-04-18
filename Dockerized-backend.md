@@ -9,7 +9,7 @@ docker pull ghcr.io/java-dzgs/ingreedio-api:develop
 Then restart Docker image so it can load new version.
 
 ### 2. How to reset MongoDB/PostgresSQL database to its default state? 
-Delete containter.
+Delete container.
 
 # Frontend devs
 ### 1. Generate a Personal Access Token
