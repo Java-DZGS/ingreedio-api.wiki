@@ -1,0 +1,1 @@
+New endpoints are automatically added to Swagger, however endpoint authentication has to be implemented manually (as annotations for classes or methods). For guidance how to do it, review already implemented endpoints in our codebase.
