@@ -1,6 +1,6 @@
 # Security FAQ 
 ## What is a difference between roles and permissions?
-In our understanding, a *permission* is a user property that allows a user to take certain action(s). For example, ADD_PRODUCT is a permission that allows a user to add new products.
+In our understanding, a *permission* is a user property that allows the user to take certain action(s). For example, ADD_PRODUCT is a permission that allows the user to add new products.
 
 A *role* on the other hand is a set of permissions, for example if user has a role `MODERATOR` which contains `ADD_PRODUCT` and `REMOVE_OPINION`, it means that they can perform actions within the scope of these permissions in our case -- add new products and remove opinions. 
 
