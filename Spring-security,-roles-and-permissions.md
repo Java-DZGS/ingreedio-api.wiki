@@ -13,7 +13,7 @@ User may have more than one role assigned, e.g. moderator has `USER` and `MODERA
 ## How to secure an endpoint?
 In order to secure an endpoint we use `@PreAuthorize` annotation with `hasRole` or `hasAuthority`. 
 
-‼️ Remember to add `@SecurityRequirement(name = "Bearer Authentication")` so the swagger will send the the authentication header. ‼️ Without the authentication header, user jwt token will not be added to the request which means that no authorization will take place and the response from the secured endpoint will be always forbidden.
+‼️ Remember to add `@SecurityRequirement(name = "Bearer Authentication")` so the swagger will send the the authentication header. ‼️ Without the authorization header, user jwt token will not be added to the request which means that no authorization will take place and the response from the secured endpoint will be always forbidden.
 
 Here is an example:
 ```java
