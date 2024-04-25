@@ -11,9 +11,9 @@ User may have more than one role assigned, e.g. moderator has `USER` and `MODERA
 🤓 It is important to note that these definitions are valid only within our application and our code. Spring security has different definition of a permission. 🤓
 
 ## How to secure an endpoint?
-In order to secure an endpoint we use `@PreAuthorize` annotation with `hasRole` or `hasAuthority`. Remember to add `@SecurityRequirement(name = "Bearer Authentication")` so the swagger will send the the authentication header. 
+In order to secure an endpoint we use `@PreAuthorize` annotation with `hasRole` or `hasAuthority`. 
 
-Without the authentication header, user jwt token will not be added to the request which means that no authorization will take place and the response from the secured endpoint will be always forbidden.
+‼️ Remember to add `@SecurityRequirement(name = "Bearer Authentication")` so the swagger will send the the authentication header. ‼️ Without the authentication header, user jwt token will not be added to the request which means that no authorization will take place and the response from the secured endpoint will be always forbidden.
 
 Here is an example:
 ```java
@@ -34,13 +34,14 @@ Both `hasRole` and `hasAuthority` secure our endpoints:
 - `hasRole` allows only users with the given role,  
 - `hasAuthority` allows only users with the given permission.
 
-In spring security `hasRole('USER')` is equivalent of `hasAuthority('ROLE_USER')`.
+🙀 In spring security `hasRole('USER')` is equivalent of `hasAuthority('ROLE_USER')`. 🙀
 
-We should use `hasAuthority` with the proper permission, since accessing the given endpoint is an action itself, so by our definitions it should be assigned to a permission not a role. The `hasRole` is added mainly for convenience when testing on production.
+❗️ We should use `hasAuthority` with the proper permission instead of `hasRole` ❗️, since accessing the given endpoint is an action itself, so by our definitions it should be assigned to a permission not a role. The `hasRole` is added mainly for convenience when testing on production.
 
 ## How to access secured endpoint on frontend or in swagger?
-It is EXTREMELY important to note that if our endpoint is secured, we cannot access it with response that doesn't contain Authorization header -- for swagger see *How to secure an endpoint?* section. 
+It is ‼️EXTREMELY‼️ important to note that if our endpoint is secured, we cannot access it with response that doesn't contain Authorization header -- for swagger see *How to secure an endpoint?* section. 
 
+🔐🔐🔐
 You can use mocked user account with `USER` role:
 - username: `user`,
 - password: `user`,
@@ -48,11 +49,11 @@ You can use mocked user account with `USER` role:
 or with mocked moderator with `MODERATOR` role:
 - username: `mod`,
 - password: `mod`.
-
+🔐🔐🔐
 Both accounts are added to our liquibase migration script. 
 
 ## How to add new roles and permissions?
-To add new roles and permissions we need to use liquibase migration script. Don't use the explicit indices, since it will collide with JPA, here is an example
+To add new roles and permissions we need to use liquibase💧 migration script. Don't use the explicit indices, since it will collide with JPA, here is an example
 ```sql
 INSERT INTO roles (name) VALUES ('USER'), ('MODERATOR');
 
@@ -72,7 +73,7 @@ WHERE (r.name = 'MODERATOR' AND p.name IN ('REMOVE_USER_OPINION', 'REMOVE_PRODUC
 ```
 
 ## How to grant role using liquibase migration script?
-Use liquibase migration script. Don't use explicit indices, since it conflicts with JPA. Here is an example
+Use liquibase💧 migration script. Don't use explicit indices, since it conflicts with JPA. Here is an example
 ```sql
 INSERT INTO auth_infos_roles
     (auth_info_id, role_id)
