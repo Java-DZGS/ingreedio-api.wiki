@@ -53,7 +53,7 @@ Both accounts are added to our liquibase migration script.
 
 ## How to add new roles an permissions?
 To add new roles and permissions we need to use liquibase migration script. Don't use the explicit indices, since it will collide with JPA, here is an example
-```
+```sql
 INSERT INTO roles (name) VALUES ('USER'), ('MODERATOR');
 
 INSERT INTO permissions (name, description)
@@ -73,7 +73,7 @@ WHERE (r.name = 'MODERATOR' AND p.name IN ('REMOVE_USER_OPINION', 'REMOVE_PRODUC
 
 ## How to assign roles to an user?
 Use liquibase migration script. Don't use explicit indices, since it conflicts with JPA. Here is an example
-```
+```sql
 INSERT INTO auth_infos_roles
     (auth_info_id, role_id)
 VALUES (
