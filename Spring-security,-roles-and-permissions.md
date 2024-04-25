@@ -42,6 +42,7 @@ Both `hasRole` and `hasAuthority` secure our endpoints:
 It is ‼️EXTREMELY‼️ important to note that if our endpoint is secured, we cannot access it with response that doesn't contain Authorization header -- for swagger see *How to secure an endpoint?* section. 
 
 🔐🔐🔐
+
 You can use mocked user account with `USER` role:
 - username: `user`,
 - password: `user`,
@@ -49,7 +50,9 @@ You can use mocked user account with `USER` role:
 or with mocked moderator with `MODERATOR` role:
 - username: `mod`,
 - password: `mod`.
+
 🔐🔐🔐
+
 Both accounts are added to our liquibase migration script. 
 
 ## How to add new roles and permissions?
