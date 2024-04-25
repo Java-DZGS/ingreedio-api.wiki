@@ -11,12 +11,47 @@ User may have more than one role assigned, e.g. moderator has `USER` and `MODERA
 🤓 It is important to note that these definitions are valid only within our application and our code. Spring security has different definition of a permission. 🤓
 
 ## How to secure an endpoint?
-TODO
-1. swagger 
-2. @PreAuthorize
+In order to secure an endpoint we use `@PreAuthorize` annotation with `hasRole` or `hasAuthority`.
+
+Here is an example:
+```java
+ @Operation(summary = "Add a product to the database",
+        description = "Add a product to the database",
+        security = {@SecurityRequirement(name = "Bearer Authentication")})
+    @PreAuthorize("hasAuthority('ADD_PRODUCT')")
+    @PostMapping
+    @ResponseBody
+    public ResponseEntity<Product> addProduct(@RequestBody Product product) {
+        Product savedProduct = productService.addProduct(product);
+        return new ResponseEntity<>(savedProduct, HttpStatus.CREATED);
+    }
+```
 
 ## What is a difference between `hasRole` and `hasAuthority`? Which should be used?
-TODO
+Both `hasRole` and `hasAuthority` secure our endpoints:
+- `hasRole` allows only users with the given role,  
+- `hasAuthority` allows only users with the given permission.
 
+In spring security `hasRole('USER')` is equivalent of `hasAuthority('ROLE_USER')`.
+
+We should use `hasAuthority` with the proper permission, since accessing the given endpoint is an action itself, so by our definitions it should be assigned to the permission not role. The `hasRole` is added mainly for convenience when testing on production.
+
+## How to access secured endpoint on frontend or in swagger?
+It is really important to remember that if our endpoint is secured, we cannot access it with response that doesn't contain Authorization header. 
+```java
+ @Operation(summary = "Add a product to the database",
+        description = "Add a product to the database",
+        security = {@SecurityRequirement(name = "Bearer Authentication")})
+```
+
+You can use mocked user account with `USER` role:
+- username: `user`,
+- password: `user`,
+
+or with mocked moderator with `MODERATOR` role:
+- username: `mod`,
+- password: `mod`.
+
+Both accounts are added to our liquibase migration script. 
 
 ## How to add new roles an permissions?
