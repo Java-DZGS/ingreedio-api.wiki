@@ -29,7 +29,7 @@ Here is an example:
     }
 ```
 
-## What is a difference between `hasRole` and `hasAuthority`? Which should be used?
+## What is a difference between `hasRole` and `hasAuthority`? Which one should be used?
 Both `hasRole` and `hasAuthority` secure our endpoints:
 - `hasRole` allows only users with the given role,  
 - `hasAuthority` allows only users with the given permission.
