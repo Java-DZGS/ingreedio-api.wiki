@@ -71,7 +71,7 @@ WHERE (r.name = 'MODERATOR' AND p.name IN ('REMOVE_USER_OPINION', 'REMOVE_PRODUC
    OR (r.name = 'USER' AND p.name = 'REPORT_USER_OPINION');
 ```
 
-## How to assign roles to an user?
+## How to grant role using liquibase migration script?
 Use liquibase migration script. Don't use explicit indices, since it conflicts with JPA. Here is an example
 ```sql
 INSERT INTO auth_infos_roles
@@ -81,3 +81,6 @@ VALUES (
     (SELECT id FROM roles WHERE name = 'MODERATOR')
 );
 ```
+
+## How to grant role in our application?
+Use `RoleService` and the `grantRole` function.
