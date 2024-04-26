@@ -47,7 +47,7 @@ You can use mocked user account with `USER` role:
 - username: `user`,
 - password: `user`,
 
-or with mocked moderator with `MODERATOR` role:
+or with mocked moderator with `USER` and `MODERATOR` role:
 - username: `mod`,
 - password: `mod`.
 
