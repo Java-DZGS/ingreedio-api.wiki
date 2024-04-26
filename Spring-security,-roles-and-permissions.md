@@ -39,7 +39,7 @@ Both `hasRole` and `hasAuthority` secure our endpoints:
 ❗️ We should use `hasAuthority` with the proper permission instead of `hasRole` ❗️, since accessing the given endpoint is an action itself, so by our definitions it should be assigned to a permission not a role. The `hasRole` is added mainly for convenience when testing on production.
 
 ## How to access secured endpoint on frontend or in swagger?
-It is ‼️EXTREMELY‼️ important to note that if our endpoint is secured, we cannot access it with response that doesn't contain Authorization header -- for swagger see *How to secure an endpoint?* section. 
+It is ‼️EXTREMELY‼️ important to note that if our endpoint is secured, we cannot access it with request that doesn't contain Authorization header -- for swagger see *How to secure an endpoint?* section. 
 
 🔐🔐🔐
 
