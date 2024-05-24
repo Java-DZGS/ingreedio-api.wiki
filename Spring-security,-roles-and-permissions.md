@@ -56,7 +56,7 @@ or with mocked moderator with `USER` and `MODERATOR` role:
 Both accounts are added to our liquibase migration script. 
 
 ## How to add new roles and permissions?
-To add new roles and permissions we need to use liquibase💧 migration script. Don't use the explicit indices, since it will collide with JPA, here is an example
+To add new roles and permissions we need to use liquibase💧 migration script. Don't use the explicit IDs, since it will collide with JPA, here is an example
 ```sql
 INSERT INTO roles (name) VALUES ('USER'), ('MODERATOR');
 
